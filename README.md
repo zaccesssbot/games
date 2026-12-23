@@ -98,19 +98,6 @@ recording plays are in [`scripts/recordings.txt`](scripts/recordings.txt) and
 
 ## How it works
 
-```mermaid
-flowchart LR
-    Keys["Keys from the terminal<br>or a --keys script"] --> Game["One game's rules<br>in Rust"]
-    Levels["Levels in Lua<br>levels/ and ~/.config"] --> Game
-    Theme["Zacess theme<br>from Scenes"] --> Frame
-    Game --> Frame["Frame of pixel art<br>and coloured text"]
-    Frame --> Meter["Flash meter<br>from Scenes"]
-    Meter --> Terminal["Terminal"]
-    Meter --> Still["SVG still<br>docs/images"]
-    Meter --> Frames["JSON frames<br>docs/frames"]
-    Game --> Scores["scores.txt<br>best scores and progress"]
-```
-
 Every key goes to one game's rules, which read their levels from Lua. The game paints its board as
 half-block pixel art on the Scenes pixel canvas, two pixels to a character cell, then writes its
 text on top, all in the theme Scenes provides. Every frame passes the flash meter before it reaches
